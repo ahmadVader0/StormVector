@@ -1,0 +1,8 @@
+AllPorts|Scan all 65535 ports|nmap -p- -T4 <target>
+FullScan|Comprehensive scan|nmap -A -T4 <target>
+OSDetect|OS detection|nmap -O <target>
+QuickPing|Fast ping sweep|nmap -sn <target>
+QuickScan|Fast scan of top ports|nmap -T4 --top-ports 100 <target>
+StealthScan|Stealth SYN scan|nmap -sS -T2 <target>
+VersionScan|Service version detection|nmap -sV <target>
+WebScan|Web server scan|nmap -sV -T4 -p 80,443,8080,8443 <target>

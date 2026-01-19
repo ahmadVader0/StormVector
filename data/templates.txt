@@ -1,0 +1,33 @@
+AggressiveFast|Fast aggressive scan|nmap -A -T5 --top-ports 1000 <target>
+AllPorts|Scan all 65535 ports|nmap -p- -T4 <target>
+FullScan|Comprehensive scan|nmap -A -T4 <target>
+OSDetect|OS detection|nmap -O <target>
+QuickPing|Fast ping sweep|nmap -sn <target>
+QuickScan|Fast scan of top ports|nmap -T4 --top-ports 100 <target>
+ScriptScan|NSE script scan|nmap -sC -sV <target>
+StealthFull|Stealth comprehensive|nmap -sS -sV -O -T2 <target>
+StealthScan|Stealth SYN scan|nmap -sS -T2 <target>
+UDPScan|UDP port scan|nmap -sU --top-ports 100 <target>
+VersionScan|Service version detection|nmap -sV <target>
+WebScan|Web server scan|nmap -sV -T4 -p 80,443,8080,8443 <target>
+DatabaseScan|Database services scan|nmap -sV -T4 -p 1433,3306,5432,5984,6379,27017 <target>
+SSHScan|SSH service enumeration|nmap -sV -T4 -p 22 <target>
+HTTPEnum|HTTP enumeration|nmap -sV -T4 -p 80,8080,8081,8888 <target>
+HTTPSScan|HTTPS enumeration|nmap -sV -T4 -p 443,8443 <target>
+SMTPScan|SMTP service scan|nmap -sV -T4 -p 25,587,465 <target>
+DNSScan|DNS service enumeration|nmap -sV -T4 -p 53 <target>
+FTPScan|FTP service scan|nmap -sV -T4 -p 21 <target>
+RDPScan|RDP service scan|nmap -sV -T4 -p 3389 <target>
+VNCscan|VNC service scan|nmap -sV -T4 -p 5900,5901 <target>
+DNSBrute|DNS brute force with version detection|nmap -sV --script dns-brute <target>
+DefaultCreds|NSE default credentials check|nmap --script default-creds <target>
+VulnerabilityCheck|Vulnerability assessment scan|nmap -sV -T4 --script vuln <target>
+ServiceEnum|Full service enumeration|nmap -sV -T4 -p- <target>
+EvadeIDS|IDS evasion scan|nmap -f --mtu 32 -D RND:10 -T2 <target>
+ZombieScan|Idle zombie scan|nmap -sI zombie.example.com <target>
+ACKFingerprint|ACK fingerprint scan|nmap -sA <target>
+WindowScan|Window scan for firewall analysis|nmap -sW <target>
+MaimonScan|Maimon TCP scan|nmap -sM <target>
+NullFINXmas|Null FIN and Xmas scan combo|nmap -sN -sF -sX <target>
+FullConnectScan|Full TCP connect scan|nmap -sT <target>
+PingWave|Aggressive ping sweep|nmap -sn -T5 <target>

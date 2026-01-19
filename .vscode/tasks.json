@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Build Nmap Builder",
+            "command": "C:\\msys64\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++11",
+                "-Wall",
+                "-Wextra",
+                "-g",
+                "-I${workspaceFolder}\\includes",
+                "${workspaceFolder}\\src\\*.cpp",
+                "-o",
+                "${workspaceFolder}\\build\\nmap_builder.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build Nmap Command Builder with AVL and BST"
+        },
+        {
+            "type": "shell",
+            "label": "Clean Build",
+            "command": "if exist build rmdir /s /q build && mkdir build",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Clean all build artifacts"
+        },
+        {
+            "type": "shell",
+            "label": "Build and Run",
+            "command": "${workspaceFolder}\\build\\nmap_builder.exe",
+            "dependsOn": "Build Nmap Builder",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Build and run the application"
+        },
+        {
+            "type": "shell",
+            "label": "Create Directories",
+            "command": "if not exist build mkdir build && if not exist data mkdir data && if not exist output mkdir output",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "silent"
+            },
+            "problemMatcher": [],
+            "detail": "Create required directories"
+        }
+    ]
+}
