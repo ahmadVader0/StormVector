@@ -13,16 +13,13 @@ void Menu::showMainMenu() {
         UI::clearScreen();
         UI::printBanner();
         
-        std::string options[7];
-        options[0] = "Build Command";
-        options[1] = "Manage Templates";
-        options[2] = "Browse Flags";
-        options[3] = "View Trees";
-        options[4] = "Command History";
-        options[5] = "Export Final Command";
-        options[6] = "Exit";
-        
-        UI::printBoxed("Main Menu", options, 7);
+        std::cout << "\n  1. Build Command\n";
+        std::cout << "  2. Manage Templates\n";
+        std::cout << "  3. Browse Flags\n";
+        std::cout << "  4. View Trees\n";
+        std::cout << "  5. Command History\n";
+        std::cout << "  6. Export Final Command\n";
+        std::cout << "  7. Exit\n";
         
         int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
         
@@ -45,7 +42,7 @@ void Menu::showMainMenu() {
 void Menu::showBuildMenu() {
     while (true) {
         UI::clearScreen();
-        UI::printHeader("Build Command");
+        UI::printSmallLogo(1);
         
         // Show current command preview
         std::string target, flags[20];
@@ -53,22 +50,18 @@ void Menu::showBuildMenu() {
         cmdBuilder->getState(target, flags, flagCount);
         UI::printCommandPreview(target, flags, flagCount);
         
-        std::cout << "\n";
-        std::string options[10];
-        options[0] = "Set Target";
-        options[1] = "Add Flag (Guided)";
-        options[2] = "Add Flag Manually";
-        options[3] = "Remove Flag";
-        options[4] = "View Current Flags";
-        options[5] = "Load Template";
-        options[6] = "Save Current as Template";
-        options[7] = "Clear Builder";
-        options[8] = "Preview Command";
-        options[9] = "Back to Main Menu";
+        std::cout << "\n  \033[32m1. Set Target\033[0m\n";
+        std::cout << "  \033[32m2. Add Flag (Guided)\033[0m\n";
+        std::cout << "  \033[32m3. Add Flag Manually\033[0m\n";
+        std::cout << "  \033[32m4. Remove Flag\033[0m\n";
+        std::cout << "  \033[32m5. View Current Flags\033[0m\n";
+        std::cout << "  \033[32m6. Load Template\033[0m\n";
+        std::cout << "  \033[32m7. Save Current as Template\033[0m\n";
+        std::cout << "  \033[32m8. Clear Builder\033[0m\n";
+        std::cout << "  \033[32m9. Preview Command\033[0m\n";
+        std::cout << "  \033[32m10. Back to Main Menu\033[0m\n";
         
-        UI::printNumberedList(options, 10, "\033[32m");
-        
-        int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
+        int choice = UI::getIntInput("\nEnter choice: ", "\033[32m");
         
         switch (choice) {
             case 1: handleSetTarget(); break;
@@ -92,21 +85,18 @@ void Menu::showBuildMenu() {
 void Menu::showTemplateMenu() {
     while (true) {
         UI::clearScreen();
-        UI::printHeader("Manage Templates");
+        UI::printSmallLogo(2);
         
-        std::string options[8];
-        options[0] = "List All Templates";
-        options[1] = "Search Template by Prefix";
-        options[2] = "Search Template by Flag Token";
-        options[3] = "Load Template into Builder";
-        options[4] = "Save Current as Template";
-        options[5] = "Delete Template";
-        options[6] = "Show Top Templates";
-        options[7] = "Back to Main Menu";
+        std::cout << "\n  \033[35m1. List All Templates\033[0m\n";
+        std::cout << "  \033[35m2. Search Template by Prefix\033[0m\n";
+        std::cout << "  \033[35m3. Search Template by Flag Token\033[0m\n";
+        std::cout << "  \033[35m4. Load Template into Builder\033[0m\n";
+        std::cout << "  \033[35m5. Save Current as Template\033[0m\n";
+        std::cout << "  \033[35m6. Delete Template\033[0m\n";
+        std::cout << "  \033[35m7. Show Top Templates\033[0m\n";
+        std::cout << "  \033[35m8. Back to Main Menu\033[0m\n";
         
-        UI::printNumberedList(options, 8, "\033[35m");
-        
-        int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
+        int choice = UI::getIntInput("\nEnter choice: ", "\033[35m");
         
         switch (choice) {
             case 1: handleListTemplates(); break;
@@ -128,16 +118,13 @@ void Menu::showTemplateMenu() {
 void Menu::showBrowseFlagsMenu() {
     while (true) {
         UI::clearScreen();
-        UI::printHeader("Browse Flags");
+        UI::printSmallLogo(3);
         
-        std::string options[3];
-        options[0] = "List Categories";
-        options[1] = "List All Flags";
-        options[2] = "Back to Main Menu";
+        std::cout << "\n  \033[33m1. List Categories\033[0m\n";
+        std::cout << "  \033[33m2. List All Flags\033[0m\n";
+        std::cout << "  \033[33m3. Back to Main Menu\033[0m\n";
         
-        UI::printNumberedList(options, 3, "\033[33m");
-        
-        int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
+        int choice = UI::getIntInput("\nEnter choice: ", "\033[33m");
         
         switch (choice) {
             case 1: handleBrowseByCategory(); break;
@@ -154,15 +141,12 @@ void Menu::showBrowseFlagsMenu() {
 void Menu::showViewTreesMenu() {
     while (true) {
         UI::clearScreen();
-        UI::printHeader("View Trees");
+        UI::printSmallLogo(4);
         
-        std::string options[4];
-        options[0] = "View AVL Flag Tree";
-        options[1] = "View BST Template Tree";
-        options[2] = "Show Tree Statistics";
-        options[3] = "Back to Main Menu";
-        
-        UI::printNumberedList(options, 4, "\033[34m");
+        std::cout << "\n  \033[36m1. View AVL Flag Tree\033[0m\n";
+        std::cout << "  \033[36m2. View BST Template Tree\033[0m\n";
+        std::cout << "  \033[36m3. Show Tree Statistics\033[0m\n";
+        std::cout << "  \033[36m4. Back to Main Menu\033[0m\n";
         
         int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
         
@@ -191,17 +175,14 @@ void Menu::showViewTreesMenu() {
 void Menu::showHistoryMenu() {
     while (true) {
         UI::clearScreen();
-        UI::printHeader("Command History");
+        UI::printSmallLogo(5);
         
-        std::string options[4];
-        options[0] = "View History";
-        options[1] = "Load Entry into Builder";
-        options[2] = "Clear History";
-        options[3] = "Back to Main Menu";
+        std::cout << "\n  \033[34m1. View History\033[0m\n";
+        std::cout << "  \033[34m2. Load Entry into Builder\033[0m\n";
+        std::cout << "  \033[34m3. Clear History\033[0m\n";
+        std::cout << "  \033[34m4. Back to Main Menu\033[0m\n";
         
-        UI::printNumberedList(options, 4, "\033[36m");
-        
-        int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
+        int choice = UI::getIntInput("\nEnter choice: ", "\033[34m");
         
         switch (choice) {
             case 1: handleViewHistory(); break;
@@ -224,17 +205,14 @@ void Menu::showHistoryMenu() {
 // Export Menu
 void Menu::showExportMenu() {
     UI::clearScreen();
-    UI::printHeader("Export Final Command");
+    UI::printSmallLogo(6);
     
-    std::string options[4];
-    options[0] = "Export as Text File";
-    options[1] = "Export as Bash Script";
-    options[2] = "Show Final Command";
-    options[3] = "Back to Main Menu";
+    std::cout << "\n  \033[31m1. Export as Text File\033[0m\n";
+    std::cout << "  \033[31m2. Export as Bash Script\033[0m\n";
+    std::cout << "  \033[31m3. Show Final Command\033[0m\n";
+    std::cout << "  \033[31m4. Back to Main Menu\033[0m\n";
     
-    UI::printNumberedList(options, 4, "\033[32m");
-    
-    int choice = UI::getIntInput("\nEnter choice: ", "\033[36m");
+    int choice = UI::getIntInput("\nEnter choice: ", "\033[31m");
     
     switch (choice) {
         case 1: handleExportText(); break;

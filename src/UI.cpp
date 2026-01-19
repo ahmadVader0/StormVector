@@ -1,6 +1,7 @@
 #include "UI.h"
 #include <iostream>
 #include <string>
+#include <limits>
 
 // ANSI Color Codes
 namespace Color {
@@ -58,12 +59,7 @@ void UI::printInfo(const std::string& message) {
 
 // Print header
 void UI::printHeader(const std::string& title) {
-    std::cout << "\n";
-    std::cout << Color::BOLD << Color::CYAN;
-    std::cout << "════════════════════════════════════════════════════════\n";
-    std::cout << "  " << title << "\n";
-    std::cout << "════════════════════════════════════════════════════════";
-    std::cout << Color::RESET << "\n\n";
+    std::cout << "\n" << Color::BOLD << Color::CYAN << title << Color::RESET << "\n\n";
 }
 
 // Print simple boxed content
@@ -136,8 +132,7 @@ void UI::printSeparator() {
 // Wait for Enter key
 void UI::waitForEnter() {
     std::cout << "\n" << Color::YELLOW << "Press Enter to continue..." << Color::RESET;
-    std::cin.ignore();
-    std::cin.get();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
 // Print menu option
@@ -173,18 +168,17 @@ void UI::printTemplate(const std::string& name, const std::string& description,
 // Print command preview box
 void UI::printCommandPreview(const std::string& target, const std::string flags[], 
                             int flagCount) {
-    std::string lines[20];
-    int lineCount = 0;
-    
-    lines[lineCount++] = std::string("Target: ") + (target.empty() ? "(not set)" : target);
+    std::cout << Color::CYAN << "Current Command:" << Color::RESET << "\n";
+    std::cout << "  Target: " << (target.empty() ? "(not set)" : target) << "\n";
     
     if (flagCount == 0) {
-        lines[lineCount++] = "Flags: (none)";
+        std::cout << "  Flags: (none)\n";
     } else {
-        lines[lineCount++] = "Flags:";
+        std::cout << "  Flags:";
         for (int i = 0; i < flagCount; i++) {
-            lines[lineCount++] = "  • " + flags[i];
+            std::cout << " " << flags[i];
         }
+        std::cout << "\n";
     }
     
     // Build command
@@ -193,11 +187,8 @@ void UI::printCommandPreview(const std::string& target, const std::string flags[
         cmd += " " + flags[i];
     }
     cmd += " " + (target.empty() ? "<target>" : target);
-    
-    lines[lineCount++] = "";
-    lines[lineCount++] = "Command: " + cmd;
-    
-    printBoxed("Current Command", lines, lineCount);
+    std::cout << "  Command: " << cmd << "\n";
+    std::cout << "\n";
 }
 
 // Print banner/logo
@@ -212,8 +203,8 @@ void UI::printBanner() {
     std::cout << "  ███████║   ██║   ╚██████╔╝██║  ██║██║ ╚═╝ ██║██████╔╝ ╚████╔╝ ███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║\n";
     std::cout << "  ╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═════╝   ╚═══╝  ╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝\n";
     std::cout << Color::RESET;
-    std::cout << Color::CYAN << "                    Nmap Command Builder v1.0\n" << Color::RESET;
-    std::cout << Color::YELLOW << "                    Ahmad Kamal\n" << Color::RESET;
+    std::cout << Color::WHITE<< "                    Nmap Command Builder v1.0\n" << Color::RESET;
+    std::cout << Color::GREEN <<Color::BOLD<< "                         Ahmad Kamal\n" << Color::RESET;
     std::cout << "\n";
 }
 
@@ -255,4 +246,54 @@ bool UI::confirm(const std::string& message) {
     std::cout << Color::YELLOW << message << " (y/n): " << Color::RESET;
     std::getline(std::cin, input);
     return !input.empty() && (input[0] == 'y' || input[0] == 'Y');
+}
+
+// Small ASCII logos for submenus
+void UI::printSmallLogo(int logoType) {
+    std::cout << "\n";
+    switch(logoType) {
+        case 1: // Build Command
+            std::cout << Color::GREEN << Color::BOLD;
+            std::cout << "  ⚙️ ╔═══════════════════╗\n";
+            std::cout << "     ║  BUILD COMMAND    ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+        case 2: // Templates
+            std::cout << Color::MAGENTA << Color::BOLD;
+            std::cout << "  📦 ╔═══════════════════╗\n";
+            std::cout << "     ║   TEMPLATES       ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+        case 3: // Browse Flags
+            std::cout << Color::YELLOW << Color::BOLD;
+            std::cout << "  🔍 ╔═══════════════════╗\n";
+            std::cout << "     ║  BROWSE FLAGS     ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+        case 4: // View Trees
+            std::cout << Color::CYAN << Color::BOLD;
+            std::cout << "  🌳 ╔═══════════════════╗\n";
+            std::cout << "     ║   VIEW TREES      ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+        case 5: // History
+            std::cout << Color::BLUE << Color::BOLD;
+            std::cout << "  ⏱️ ╔═══════════════════╗\n";
+            std::cout << "     ║   HISTORY         ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+        case 6: // Export
+            std::cout << Color::RED << Color::BOLD;
+            std::cout << "  💾 ╔═══════════════════╗\n";
+            std::cout << "     ║     EXPORT        ║\n";
+            std::cout << "     ╚═══════════════════╝\n";
+            std::cout << Color::RESET;
+            break;
+    }
+    std::cout << "\n";
 }

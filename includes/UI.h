@@ -12,6 +12,9 @@ public:
     static void printHeader(const std::string& title);
     static void printSeparator();
     
+    // Small ASCII logos for submenus
+    static void printSmallLogo(int logoType);
+    
     // Colored text output
     static void printColored(const std::string& text, const char* color);
     static void printColoredLine(const std::string& text, const char* color);
