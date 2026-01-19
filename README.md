@@ -43,7 +43,7 @@ This project demonstrates real-world applications of:
 
 #### 1. Clone or Download Project
 ```bash
-git clone https://github.com/yourusername/StormVector.git
+git clone https://github.com/ahmadVader0/StormVector.git
 cd StormVector
 ```
 
@@ -57,7 +57,7 @@ pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-gdb
 #### 3. Build the Project
 ```bash
 # Navigate to project directory
-cd w:\Ahmad Kamal\S3\StormVector
+cd ..\StormVector
 
 # Run the build task (using VS Code)
 # Or compile manually:
@@ -115,7 +115,7 @@ cd StormVector
 ### Main Menu
 ```
 ╔════════════════════════════════════════╗
-║         STORM VECTOR Main Menu          ║
+║         STORM VECTOR Main Menu         ║
 ╠════════════════════════════════════════╣
 ║ [1] Build Command                      ║
 ║ [2] Manage Templates                   ║
@@ -406,7 +406,7 @@ chcp 65001
 
 ## 📄 License
 
-[Add your license here - e.g., MIT, GPL, etc.]
+- Check MIT License
 
 ## 👨‍💻 Author
 
@@ -433,6 +433,6 @@ For issues, questions, or contributions:
 
 ---
 
-**Happy Network Scanning! 🚀**
+**Happy Network Scanning!**
 
 *Remember: Always obtain proper authorization before scanning networks.*
