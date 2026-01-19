@@ -115,7 +115,7 @@ cd StormVector
 ### Main Menu
 ```
 ╔════════════════════════════════════════╗
-║         STORM VECTOR Main Menu          ║
+║         STORM VECTOR Main Menu         ║
 ╠════════════════════════════════════════╣
 ║ [1] Build Command                      ║
 ║ [2] Manage Templates                   ║
